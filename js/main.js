@@ -135,6 +135,35 @@ $(function () {
             gallery.scrollBy({ left: -moveDistance, behavior: "smooth" });
         }
     });
+    // キーボードの左右キーで展示を移動する
+    $(document).on("keydown", function (e) {
+        // プルダウン（#artistSelect）にフォーカスが当たっているときは、選択肢の操作を優先して無効化する
+        if ($(e.target).is("select, input, textarea")) {
+            return;
+        }
+
+        if (e.key === "ArrowRight") {
+            e.preventDefault(); // ブラウザ標準の横スクロールと二重に動くのを防ぐ
+            $("#prevBtn").trigger("click");
+        } else if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            $("#nextBtn").trigger("click");
+        }
+    });
+
+    // スマホ画面（767px以下）のとき、headerタップでページ最上部へ移動する
+    $("header").on("click", function (e) {
+        // 画面幅が767px以下のときだけ実行
+        if (window.innerWidth <= 767) {
+            // タップされた場所が select（プルダウン）自身ならスクロールしない
+            if ($(e.target).closest("#artistSelect").length > 0) {
+                return;
+            }
+            // ページの最上部へなめらかに移動
+            $("html, body").animate({ scrollTop: 0 }, 400);
+        }
+    });
+
     // ページ読み込み完了時に、自動で「作品表示」ボタンを押す（初期表示：ゴッホ）
     $("#artistSelect").trigger("change");
 });
