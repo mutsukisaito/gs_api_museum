@@ -254,4 +254,5 @@ header h1 {
 .copyright {
     font-size: var(--font-size-xs);
     color: var(--text-color-6);
+    text-align: right;
 }

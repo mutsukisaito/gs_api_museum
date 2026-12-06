@@ -4,7 +4,6 @@ const url = `https://collectionapi.metmuseum.org/public/collection/v1.1/objects/
 // 作家リスト（英語名と日本語名のセット）
 const artists = [
     { en: "Vincent van Gogh", ja: "フィンセント・ファン・ゴッホ" },
-    { en: "Claude Monet", ja: "クロード・モネ" },
     { en: "Rembrandt", ja: "レンブラント" },
     { en: "Edgar Degas", ja: "エドガー・ドガ" },
     { en: "Katsushika Hokusai", ja: "葛飾北斎" },
@@ -12,7 +11,8 @@ const artists = [
     { en: "Auguste Renoir", ja: "ピエール＝オーギュスト・ルノワール" },
     { en: "Paul Cézanne", ja: "ポール・セザンヌ" },
     { en: "Albrecht Dürer", ja: "アルブレヒト・デューラー" },
-    { en: "Winslow Homer", ja: "ウィンスロー・ホーマー" }
+    { en: "Itō Jakuchū", ja: "伊藤若冲" },
+    { en: "Joseph Mallord William Turner", ja: "J.M.W.ターナー" }
 ];
 
 $(function () {
@@ -40,8 +40,8 @@ $(function () {
                 // 該当した全作品IDの配列（例: [436535, 436524, ...]）
                 const allIds = response.data.objectIDs || [];
 
-                // 先頭(0, 20)ではなく、末尾から20件(-20)を切り出す
-                const targetIds = allIds.slice(-20);
+                // 先頭から20件を取得する
+                const targetIds = allIds.slice(0, 20);
 
                 // n件分のリクエスト（Promise）を配列にまとめる
                 const requests = targetIds.map(function (id) {
