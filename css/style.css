@@ -135,7 +135,7 @@ header h1 {
     scroll-snap-type: x mandatory;
     /* ★作品ごとにピタッと止まる */
     gap: 60px;
-    padding: 40px 15vw;
+    padding: 10px 15vw;
     /* ★最初と最後の作品が画面中央に来るように左右に余白を作る */
     align-items: center;
 }
