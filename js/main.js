@@ -26,6 +26,8 @@ $(function () {
     // プルダウンの選択が変わった瞬間に実行。選ばれた作家の「英語名」と「日本語名」を取得
     $("#artistSelect").on("change", function () {
         $("#output").scrollLeft(0);
+        // 新しい作家に切り替わったら0番目に戻す
+        currentIndex = 0;
         const selectedEn = $("#artistSelect").val();
         const selectedJa = $("#artistSelect option:selected").text();
         // 検索APIのURLを組み立てる（作家名で検索 ＋ 画像がある作品に限定）
@@ -111,43 +113,53 @@ $(function () {
 
             });
     });
-    // 右へ移動ボタン（右端まで行ったら左端の先頭に戻る）
+    // 現在表示している作品の番号（0番目からスタート）
+    let currentIndex = 0;
+
+    // 指定した番号の作品カードを画面中央へ移動させる関数
+    function moveToCard(index) {
+        const cards = $("#output .art_container");
+        if (cards.length === 0) return;
+
+        // 右端を超えたら0番目（最初）へ、左端より前に行ったら最後の作品へループ
+        if (index >= cards.length) {
+            currentIndex = 0;
+        } else if (index < 0) {
+            currentIndex = cards.length - 1;
+        } else {
+            currentIndex = index;
+        }
+
+        // 対象の作品カードを画面の左右中央に滑らかに移動
+        cards[currentIndex].scrollIntoView({
+            behavior: "smooth",
+            block: "nearest",
+            inline: "center"
+        });
+    }
+
+    // 右ボタン（次の作品へ1つ移動）
     $("#nextBtn").on("click", function () {
-        const gallery = $("#output")[0];
-        const moveDistance = 660; // 1作品分の幅(600px) + gap(60px)
-
-        // 現在のスクロール位置 + 画面幅 が、全体の横幅のほぼ右端に達しているか判定
-        if (gallery.scrollLeft + gallery.clientWidth >= gallery.scrollWidth - 10) {
-            gallery.scrollTo({ left: 0, behavior: "smooth" });
-        } else {
-            gallery.scrollBy({ left: moveDistance, behavior: "smooth" });
-        }
+        moveToCard(currentIndex + 1);
     });
 
-    // 左へ移動ボタン（左端にいるときに押したら右端の最後の作品へ移動）
+    // 左ボタン（前の作品へ1つ移動）
     $("#prevBtn").on("click", function () {
-        const gallery = $("#output")[0];
-        const moveDistance = 660;
-
-        if (gallery.scrollLeft <= 10) {
-            gallery.scrollTo({ left: gallery.scrollWidth, behavior: "smooth" });
-        } else {
-            gallery.scrollBy({ left: -moveDistance, behavior: "smooth" });
-        }
+        moveToCard(currentIndex - 1);
     });
-    // キーボードの左右キーで展示を移動する
+
+    // キーボードの左右キーで1つずつ移動
     $(document).on("keydown", function (e) {
-        // プルダウン（#artistSelect）にフォーカスが当たっているときは、選択肢の操作を優先して無効化する
         if ($(e.target).is("select, input, textarea")) {
             return;
         }
 
         if (e.key === "ArrowRight") {
-            e.preventDefault(); // ブラウザ標準の横スクロールと二重に動くのを防ぐ
-            $("#prevBtn").trigger("click");
+            e.preventDefault();
+            moveToCard(currentIndex + 1); // 右キーで1つ次の作品へ
         } else if (e.key === "ArrowLeft") {
             e.preventDefault();
-            $("#nextBtn").trigger("click");
+            moveToCard(currentIndex - 1); // 左キーで1つ前の作品へ
         }
     });
 
