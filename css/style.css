@@ -7,6 +7,7 @@
     /* 文字色など */
     --text-color: #333333;
     --text-color-6: #666;
+    --text-color-c: #ccc;
     --bg-light: #f8f4e6;
     --bg-base: #E1DFD3;
     --bg-floor: #87705E;
@@ -103,6 +104,20 @@ header {
 
 header h1 {
     font-size: var(--font-size-l);
+}
+.selectArt {
+    position: relative;
+    display: inline-block;
+}
+#artistSelect {
+  padding: 10px 36px 10px 14px;
+  font-size: var(--font-size-m);
+  color: var(--text-color);
+  border: 1px solid var(--text-color-c);
+  border-radius: 8px;
+  /* appearance: none;
+  -webkit-appearance: none; */
+  cursor: pointer;
 }
 
 /* Art card */
@@ -243,7 +258,7 @@ header h1 {
 }
 
 /* Footer */
-.footer {
+footer {
     position: fixed;
     bottom: 0;
     right: 0;

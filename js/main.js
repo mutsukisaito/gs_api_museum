@@ -23,8 +23,8 @@ $(function () {
         );
     });
 
-    // ボタンを押したときに、選ばれた作家の「英語名」と「日本語名」を取得
-    $("#button").on("click", function () {
+    // プルダウンの選択が変わった瞬間に実行。選ばれた作家の「英語名」と「日本語名」を取得
+    $("#artistSelect").on("change", function () {
         $("#output").scrollLeft(0);
         const selectedEn = $("#artistSelect").val();
         const selectedJa = $("#artistSelect option:selected").text();
@@ -90,7 +90,7 @@ $(function () {
               <div class="panel">
                 <p class="artTitle">${work.title}</p>
                 <p class="objectDate">${work.objectDate}</p>
-                <p class="artistDisplayName">${selectedJa}<span class="f_size-xs"（${work.artistDisplayName}）</span></p>
+                <p class="artistDisplayName">${selectedJa}<span class="f_size-xs">（${work.artistDisplayName}）</span></p>
               </div>
             </div>
           `;
@@ -136,5 +136,5 @@ $(function () {
         }
     });
     // ページ読み込み完了時に、自動で「作品表示」ボタンを押す（初期表示：ゴッホ）
-    $("#button").trigger("click");
+    $("#artistSelect").trigger("change");
 });
