@@ -1,0 +1,257 @@
+/* 1. ベース＆モダン変数設定 */
+:root {
+    /* テーマカラー */
+    --primary-color: #4d5aaf;
+    /* アクセント */
+    --accent-color: #640125;
+    /* 文字色など */
+    --text-color: #333333;
+    --text-color-6: #666;
+    --bg-light: #f8f4e6;
+    --bg-base: #E1DFD3;
+    --bg-floor: #87705E;
+    --text-link: #132379;
+    --color-error: #d32f2f;
+
+    /* 画面幅（vw）に合わせて文字サイズが自動変化 （最小値・推奨値・最大値を指定） */
+    --font-size-h1: clamp(1.8rem, 4vw, 3rem);
+    --font-size-h2: clamp(1.5rem, 3vw, 2rem);
+    --font-size-h3: clamp(1.2rem, 2vw, 1rem);
+
+    /* 文字サイズ */
+    --font-size-xs: 0.75rem;
+    /* 12px相当 */
+    --font-size-s: 0.875rem;
+    /* 14px相当 */
+    --font-size-m: 1rem;
+    /* 16px相当（本文基準） */
+    --font-size-l: 1.25rem;
+    /* 20px相当 */
+    --font-size-xl: 1.5rem;
+    /* 24px相当 */
+
+    /* 余白 */
+    --space-xs: 0.5rem;
+    --space-s: 1rem;
+    --space-m: 1.5rem;
+    --space-l: 2rem;
+    --space-xl: 3rem;
+}
+
+img {
+    width: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: Poppins, "Zen Maru Gothic", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+    background: var(--bg-base);
+    color: var(--text-color);
+    line-height: 1.7;
+    font-size: var(--font-size-m);
+    background: var(--bg-base);
+    padding-bottom: 60px;
+
+    @media screen and (min-width: 768px) {
+        background: url(../img/bg.png) repeat-x var(--bg-floor);
+    }
+}
+
+.f_size-xs {
+    font-size: var(--font-size-xs);
+}
+
+.f_size-s {
+    font-size: var(--font-size-s);
+}
+
+.f_size-m {
+    font-size: var(--font-size-m);
+}
+
+.f_size-l {
+    font-size: var(--font-size-l);
+}
+
+.f_size-xl {
+    font-size: var(--font-size-xl);
+}
+
+/* なめらかなスクロール（全体） */
+html {
+    scroll-behavior: smooth;
+}
+
+img {
+    width: 100%;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 20px;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+header h1 {
+    font-size: var(--font-size-l);
+}
+
+/* Art card */
+#output {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    /* ★折り返さず横1列に並べる */
+    overflow-x: auto;
+    /* ★横スクロールを有効にする */
+    scroll-behavior: smooth;
+    /* ★ボタンクリック時に滑らかに横移動する */
+    scroll-snap-type: x mandatory;
+    /* ★作品ごとにピタッと止まる */
+    gap: 60px;
+    padding: 40px 15vw;
+    /* ★最初と最後の作品が画面中央に来るように左右に余白を作る */
+    align-items: center;
+}
+
+#output::-webkit-scrollbar {
+    height: 8px;
+}
+
+#output::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+}
+
+/* スマホ（SP）のスタイル：画面幅が767px以下になったら縦並び */
+@media screen and (max-width: 767px) {
+    #output {
+        /* 縦並びにする */
+        flex-direction: column;
+    }
+}
+
+.art_container {
+    flex: 0 0 auto;
+    /* ★カードが勝手に縮まないように幅を固定 */
+    width: 600px;
+    /* ★PCでの1作品の展示幅（お好みで 500px〜700px に調整） */
+    scroll-snap-align: center;
+    /* ★スクロール停止時に画面中央に合わせる */
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.art_container img {
+    width: auto;
+    max-width: 100%;
+    max-height: 60vh;
+    /* ★縦長の絵でも画面からはみ出さない高さ制限 */
+    object-fit: contain;
+    /* ★絵全体が切れないように枠内に収める */
+    margin-block-end: 12px;
+}
+
+/* 左右の移動ボタン（PC版のみ表示） */
+.nav_btn {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 90;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.85);
+    color: var(--text-color);
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: background 0.2s, transform 0.2s;
+}
+
+.nav_btn:hover {
+    background: #fff;
+    transform: translateY(-50%) scale(1.08);
+}
+
+.prev_btn {
+    left: 20px;
+}
+
+.next_btn {
+    right: 20px;
+}
+
+.panel {
+    padding: 16px 20px 20px 20px;
+    background: var(--bg-light);
+    width: fit-content;
+}
+
+.artTitle {
+    font-size: var(--font-size-m);
+}
+
+.objectDate {
+    font-size: var(--font-size-xs);
+}
+
+.artistDisplayName {
+    font-size: var(--font-size-s);
+}
+
+@media screen and (max-width: 767px) {
+    .artTitle {
+        font-size: var(--font-size-l);
+    }
+
+    .objectDate {
+        font-size: var(--font-size-xs);
+    }
+
+    .artistDisplayName {
+        font-size: var(--font-size-m);
+    }
+
+    #output {
+        flex-direction: column;
+        overflow-x: visible;
+        padding: 20px;
+        gap: 20px;
+    }
+
+    .art_container {
+        width: 100%;
+    }
+
+    .nav_btn {
+        display: none;
+    }
+}
+
+/* Footer */
+.footer {
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    z-index: 100;
+    padding: 8px 16px;
+}
+
+.copyright {
+    font-size: var(--font-size-xs);
+    color: var(--text-color-6);
+}
