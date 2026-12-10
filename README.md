@@ -22,3 +22,21 @@
 クロード・モネの作品がうまく取得できず、取得数を増やしたり、代表作絞りをしたり、取得位置を変更するなど、色々と試しました。結果、検索APIのヒット件数が多すぎること・作品の登録表記揺れ・`primaryImageSmall` が空文字であることなどが原因として考えられましたが、今回は作家を入れ替える方向で対応しました。
 
 登録表記ゆれ（英語表記以外での綴り、ミドルネームの有無、`Itō Jakuchū` の長音記号など）やパブリックドメイン作品数が少ないケースに出くわし、外部APIを扱う上でのつまずきポイントを一つ一つ潰しながら作りました。
+
+## 使用API・取得データ
+
+### 使用API
+* **The Metropolitan Museum of Art Collection API**
+  * 作品ID検索エンドポイント（Search API）: `https://collectionapi.metmuseum.org/public/collection/v1.1/search`
+  * 作品詳細取得エンドポイント（Object API）: `https://collectionapi.metmuseum.org/public/collection/v1/objects/{objectID}`
+
+### APIから取得して使用したデータ一覧
+
+| 取得元 | プロパティ名 | 内容 | アプリ内での用途 |
+| :--- | :--- | :--- | :--- |
+| Search API | `objectIDs` | 検索条件に一致した作品IDの配列 | 先頭20件を切り出し、詳細取得APIのリクエストに使用 |
+| Object API | `artistDisplayName` | 作家名（英語表記） | 選択した作家本人の作品かどうかの判定、およびパネルの表記に使用 |
+| Object API | `primaryImageSmall` | 作品画像のURL（小サイズ） | 画像あり作品のみを抽出する判定、およびギャラリーの画像表示に使用 |
+| Object API | `objectBeginDate` | 制作開始年（数値） | 作品を制作年の古い順に並べ替えるソート処理に使用 |
+| Object API | `title` | 作品タイトル | キャプションパネルへのタイトル表示、および画像の `alt` 属性に使用 |
+| Object API | `objectDate` | 制作年・時期の表記（文字列） | キャプションパネルへの制作年表示に使用 |
