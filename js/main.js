@@ -45,15 +45,15 @@ $(function () {
                 // 先頭から20件を取得する
                 const targetIds = allIds.slice(0, 20);
 
-                // n件分のリクエスト（Promise）を配列にまとめる
+                // 20件分のリクエスト（Promise）を配列にまとめる
                 const requests = targetIds.map(function (id) {
                     const itemUrl = `https://collectionapi.metmuseum.org/public/collection/v1/objects/${id}`;
                     return axios.get(itemUrl);
                 });
-                // 15件すべての通信が終わるのを待つ。Promise.allは複数の約束をまとめる専用命令
+                // 20件すべての通信が終わるのを待つ。Promise.allは複数の約束をまとめる専用命令
                 return Promise.all(requests);
             })
-            // ① IDリストを取る → ② 15件の詳細を取る
+            // ① IDリストを取る → ② 20件の詳細を取る
             .then(function (responses) {
                 // レスポンスの配列から、作品データ本体（response.data）だけを取り出す
                 const allWorks = responses.map(function (res) {
